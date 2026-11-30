@@ -6,9 +6,7 @@
 %%   论文形式 / 副指导教师 等字段。
 %%   可叠加 [anonymous] 盲审、[fontset=mac]、[twoside] 等。
 %%
-%% 注：2025 新形式与 2024 版的排版格式完全相同，仅封面/字段措辞不同。
-%%
-%% 编译：latexmk -xelatex main-2025-newform.tex   或   make V=2025
+%% 编译：latexmk -xelatex main-2025-newform.tex   或   make
 %%==============================================================================
 \documentclass[newform]{whut-thesis}
 
@@ -28,9 +26,10 @@
 %% ---------------- 正文 ----------------
 \mainmatter
 \input{tex/chap01-intro}
-\input{tex/chap02-method}
-\input{tex/chap03-experiment}
-\input{tex/chap04-conclusion}
+\input{tex/chap02-work-1}
+\input{tex/chap02-work-2}
+\input{tex/chap04-system}
+\input{tex/chap05-conclusion}
 
 %% ---------------- 后置（官方顺序：致谢→参考文献→科研成果目录→附录）----------------
 \input{tex/acknowledgement}      % 致谢

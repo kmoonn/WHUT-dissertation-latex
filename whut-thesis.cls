@@ -3,18 +3,16 @@
 %% 武汉理工大学研究生学位论文 LaTeX 模板（非官方）
 %% Wuhan University of Technology (WHUT) Graduate Thesis Template
 %%
-%% 适用：学术学位 / 专业学位，硕士 / 博士
+%% 适用：2025 专业学位研究生新形式硕士
 %% 引擎：XeLaTeX（推荐）
 %% 依赖：ctex, geometry, fancyhdr, titlesec(经 ctexset), caption, setspace,
 %%       amsmath, amssymb, amsthm, graphicx, booktabs, array, longtable,
 %%       multirow, enumitem, xcolor, hyperref, gbt7714(随仓库提供)
 %%
 %% 用法示例：
-%%   \documentclass[doctor]{whut-thesis}            % 博士，默认 fandol 字体
-%%   \documentclass[master,professional]{whut-thesis}
-%%   \documentclass[doctor,fontset=mac]{whut-thesis}% 切换为 macOS 系统字体
-%%   \documentclass[master,fontset=windows]{whut-thesis}
-%%   \documentclass[master,anonymous]{whut-thesis}  % 盲审：隐藏作者/导师信息
+%%   \documentclass[newform]{whut-thesis}
+%%   \documentclass[newform,fontset=windows]{whut-thesis}
+%%   \documentclass[newform,anonymous]{whut-thesis}  % 盲审：隐藏作者/导师信息
 %%
 %% 许可：本模板原创代码以 Apache License 2.0 发布（见仓库 LICENSE）；
 %%       随附的 gbt7714、multirow 宏包仍遵循其各自的 LPPL 许可，版权归原作者。
@@ -25,18 +23,10 @@
 %%------------------------------------------------------------------------------
 %% 1. 类选项
 %%------------------------------------------------------------------------------
-\newif\ifwhut@doctor        \whut@doctorfalse      % 博士？默认硕士
-\newif\ifwhut@professional  \whut@professionalfalse% 专业学位？默认学术学位
 \newif\ifwhut@anonymous     \whut@anonymousfalse   % 盲审？默认否
-\newif\ifwhut@newform       \whut@newformfalse     % 2025 专业学位新形式？默认否
-
-\DeclareOption{master}{\whut@doctorfalse}
-\DeclareOption{doctor}{\whut@doctortrue}
-\DeclareOption{academic}{\whut@professionalfalse}
-\DeclareOption{professional}{\whut@professionaltrue}
 \DeclareOption{anonymous}{\whut@anonymoustrue}
-% newform：2025 版"专业学位研究生新形式硕士"，蕴含专业硕士
-\DeclareOption{newform}{\whut@newformtrue\whut@professionaltrue\whut@doctorfalse}
+% 保留 newform 选项，使主文件语义明确。
+\DeclareOption{newform}{}
 
 % 默认字体集 fandol（跨平台）。用户可用 fontset=mac / windows / ubuntu 覆盖，
 % 因后处理的选项会覆盖先传入的同名键值，故此处先给默认值。
@@ -105,15 +95,10 @@
 \setlength{\parskip}{0pt}
 
 %%------------------------------------------------------------------------------
-%% 4. 学位 / 门类相关文字（随选项变化）
+%% 4. 学位相关文字
 %%------------------------------------------------------------------------------
-\ifwhut@doctor
-  \def\whut@degree{博士}
-\else
-  \def\whut@degree{硕士}
-\fi
-% 页眉文字：武汉理工大学{硕士/博士}学位论文
-\def\whut@headtext{武汉理工大学\whut@degree 学位论文}
+\def\whut@degree{硕士}
+\def\whut@headtext{武汉理工大学硕士学位论文}
 
 %%------------------------------------------------------------------------------
 %% 5. 论文信息字段（在 main.tex 中用对应命令设置）
@@ -259,8 +244,7 @@
   \begin{titlepage}
   \pagestyle{empty}
   \begin{center}
-  \ifwhut@newform
-    %% ===== 2025 版：专业学位研究生新形式硕士学位论文 =====
+    %% ===== 2025 专业学位研究生新形式硕士学位论文 =====
     \vspace*{0.6cm}
     {\zihao{3}\heiti 专业学位研究生硕士学位论文}\par
     \vspace{1.0cm}
@@ -279,21 +263,6 @@
         指\ 导\ 教\ 师： & \ifwhut@anonymous\makebox[4em]{}\else\whut@cadvisor\quad\whut@advisortitle\fi \\[10pt]
         副指导教师： & \ifwhut@anonymous\makebox[4em]{}\else\whut@csubadvisor\fi \\
       \end{tabular}\par}
-  \else
-    %% ===== 2024 版：学术学位（博士/硕士）与专业硕士 =====
-    \vspace*{1.5cm}
-    {\zihao{4}\songti （申请\whut@discipline\whut@degree 学位论文）}\par
-    \vspace{2.2cm}
-    {\zihao{2}\heiti \whut@ctitle\par}
-    \vspace{3.5cm}
-    {\zihao{4}\songti
-      \begin{tabular}{@{}l@{\hspace{0.5em}}l@{}}
-        培\ 养\ 单\ 位： & \whut@cdepartment \\[10pt]
-        学\ 科\ 专\ 业： & \whut@cmajor \\[10pt]
-        论\ 文\ 作\ 者： & \ifwhut@anonymous\makebox[4em]{}\else\whut@cauthor\fi \\[10pt]
-        指\ 导\ 教\ 师： & \ifwhut@anonymous\makebox[4em]{}\else\whut@cadvisor\quad\whut@advisortitle\fi \\
-      \end{tabular}\par}
-  \fi
     \vfill
     {\zihao{4}\songti \whut@cdate\par}
     \vspace{1.5cm}
