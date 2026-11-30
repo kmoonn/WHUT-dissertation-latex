@@ -15,8 +15,7 @@ lm:
 	latexmk -xelatex $(MAIN).tex
 
 clean:
-	rm -f *.aux *.log *.out *.toc *.lof *.lot *.bbl *.blg *.xdv *.synctex.gz \
-	      tex/*.aux tex/*.log
+	latexmk -c $(MAIN).tex
 
-cleanall: clean
-	rm -f $(MAIN).pdf
+cleanall:
+	latexmk -C $(MAIN).tex

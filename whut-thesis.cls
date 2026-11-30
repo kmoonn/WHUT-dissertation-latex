@@ -137,7 +137,7 @@
 \whut@define{committee}       % 答辩委员会委员（官方题名页字段，可多人顿号分隔）
 \whut@define{degreecategory}  % 专业学位类别（2025 新形式专硕用）
 \whut@define{cfieldarea}      % 专业领域（2025 新形式专硕用）
-\whut@define{thesisform}      % 论文形式（2025 新形式专硕封面用，如：应用研究）
+\whut@define{thesisform}      % 论文形式（2025 新形式专硕封面用，如：专题研究）
 \whut@define{submitdate}      % 论文提交日期，如 2023.03.16
 \whut@define{defenddate}      % 论文答辩日期，如 2023.05.19
 \whut@define{cdate}           % 封面日期，如 2023 年 5 月
