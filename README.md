@@ -12,7 +12,7 @@
 
 在 `tex/info-newform.tex` 中填写题目、作者、学院、专业学位类别、专业领域、论文形式、导师和副导师等信息。
 
-主文件为 `main-2025-newform.tex`，文档类保持：
+主文件为 `main.tex`，文档类保持：
 
 ```latex
 \documentclass[newform]{whut-thesis}
@@ -44,7 +44,7 @@ tex/appendix.tex
 推荐：
 
 ```bash
-latexmk -xelatex main-2025-newform.tex
+latexmk -xelatex main.tex
 ```
 
 也可以运行：
@@ -56,13 +56,13 @@ make
 手动编译流程：
 
 ```bash
-xelatex main-2025-newform
-bibtex main-2025-newform
-xelatex main-2025-newform
-xelatex main-2025-newform
+xelatex main
+bibtex main
+xelatex main
+xelatex main
 ```
 
-生成文件为 `main-2025-newform.pdf`。
+生成文件为 `main.pdf`。
 
 ## 官方格式参考
 

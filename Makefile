@@ -1,5 +1,5 @@
 # 武汉理工大学 2025 专业学位研究生新形式硕士论文模板
-MAIN = main-2025-newform
+MAIN = main
 LATEX = xelatex -interaction=nonstopmode -file-line-error
 BIBTEX = bibtex
 
