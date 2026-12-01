@@ -240,6 +240,11 @@
 %%------------------------------------------------------------------------------
 %% 10. 封面
 %%------------------------------------------------------------------------------
+% 字段名两端对齐：把中文字符间胶设为无限可伸缩，确保首尾字贴齐框边
+\newcommand{\whut@spreadbox}[2]{%
+  \begingroup\xeCJKsetup{CJKglue=\hfill}\makebox[#1][s]{#2}\endgroup}
+% 封面字段名：统一宽度并两端对齐，使左边界和冒号位置同时对齐
+\newcommand{\whut@coverlabel}[1]{\whut@spreadbox{6em}{#1}}
 \newcommand{\makecover}{%
   \begin{titlepage}
   \pagestyle{empty}
@@ -255,13 +260,13 @@
     {\zihao{3}\heiti （\whut@thesisform）\par}
     \vspace{2.4cm}
     {\zihao{4}\songti
-      \begin{tabular}{@{}l@{\hspace{0.5em}}l@{}}
-        培\ 养\ 单\ 位： & \whut@cdepartment \\[10pt]
-        专业学位类别： & \whut@degreecategory \\[10pt]
-        专\ 业\ 领\ 域： & \whut@cfieldarea \\[10pt]
-        论\ 文\ 作\ 者： & \ifwhut@anonymous\makebox[4em]{}\else\whut@cauthor\fi \\[10pt]
-        指\ 导\ 教\ 师： & \ifwhut@anonymous\makebox[4em]{}\else\whut@cadvisor\quad\whut@advisortitle\fi \\[10pt]
-        副指导教师： & \ifwhut@anonymous\makebox[4em]{}\else\whut@csubadvisor\fi \\
+      \begin{tabular}{@{}l@{}c@{\hspace{1em}}l@{}}
+        \whut@coverlabel{培养单位} & ： & \whut@cdepartment \\[10pt]
+        \whut@coverlabel{专业学位类别} & ： & \whut@degreecategory \\[10pt]
+        \whut@coverlabel{专业领域} & ： & \whut@cfieldarea \\[10pt]
+        \whut@coverlabel{论文作者} & ： & \ifwhut@anonymous\makebox[4em]{}\else\whut@cauthor\fi \\[10pt]
+        \whut@coverlabel{指导教师} & ： & \ifwhut@anonymous\makebox[4em]{}\else\whut@cadvisor\quad\whut@advisortitle\fi \\[10pt]
+        \whut@coverlabel{副指导教师} & ： & \ifwhut@anonymous\makebox[4em]{}\else\whut@csubadvisor\quad\whut@subadvisortitle\fi \\
       \end{tabular}\par}
     \vfill
     {\zihao{4}\songti \whut@cdate\par}
@@ -275,30 +280,51 @@
 %%------------------------------------------------------------------------------
 % 下划线填空：#1=下划线宽度，#2=内容（居中置于线上）
 \newcommand{\whut@blank}[2]{\underline{\makebox[#1][c]{#2}}}
+% 题名页字段名：按字段组统一宽度，在框内两端对齐
+\newcommand{\whut@titlelabel}[1]{\whut@spreadbox{6em}{#1}}
+\newcommand{\whut@twolabel}[1]{\whut@spreadbox{7em}{#1}}
+\newcommand{\whut@advlabel}[1]{\whut@spreadbox{5em}{#1}}
+% tabularx 单元格内的下划线，自动占满当前列宽
+\newcommand{\whut@cellblank}[1]{\underline{\makebox[\linewidth][c]{#1}}}
 % 行间距与测量用临时长度（题名页较密，使整页含日期单页排下）
 \newcommand{\whut@frowsep}{\par\vspace{0.65em}}
 \newlength{\whut@lwi}\newlength{\whut@lwii}
 % 单值整行：标签紧跟，下划线填满到右边距，值居中
 \newcommand{\whut@frow}[2]{%
-  \settowidth{\whut@lwi}{#1\,}%
-  \noindent#1\,\whut@blank{\dimexpr\textwidth-\whut@lwi\relax}{#2}\whut@frowsep}
+  \noindent\whut@titlelabel{#1}\hspace{0.5em}%
+  \whut@blank{\dimexpr\textwidth-6.5em\relax}{#2}\whut@frowsep}
+% 七字长标签整行：用于答辩委员会委员等字段
+\newcommand{\whut@frowwide}[2]{%
+  \noindent\whut@twolabel{#1}\hspace{0.5em}%
+  \whut@blank{\dimexpr\textwidth-7.5em\relax}{#2}\whut@frowsep}
 % 顶对齐整行（用于可换行的英文题目，下划线随文字逐行）
 \newcommand{\whut@frowtop}[2]{%
-  \settowidth{\whut@lwi}{#1\,}%
-  \noindent#1\,\parbox[t]{\dimexpr\textwidth-\whut@lwi\relax}{\raggedright #2}\whut@frowsep}
+  \noindent\whut@titlelabel{#1}\hspace{0.5em}%
+  \parbox[t]{\dimexpr\textwidth-6.5em\relax}{\raggedright #2}\whut@frowsep}
 % 一行两组“标签+填空”：左右各占半幅
 \newcommand{\whut@frowtwo}[4]{%
-  \settowidth{\whut@lwi}{#1\,}\settowidth{\whut@lwii}{#3\,}%
   \noindent
-  #1\,\whut@blank{\dimexpr0.5\textwidth-\whut@lwi\relax}{#2}%
-  #3\,\whut@blank{\dimexpr0.5\textwidth-\whut@lwii\relax}{#4}\whut@frowsep}
+  \whut@twolabel{#1}\hspace{0.5em}%
+  \whut@blank{\dimexpr0.5\textwidth-7.5em\relax}{#2}%
+  \whut@twolabel{#3}\hspace{0.5em}%
+  \whut@blank{\dimexpr0.5\textwidth-7.5em\relax}{#4}\whut@frowsep}
 % 导师块：左标签纵向居中，右侧两行子字段
 \newcommand{\whut@advrow}[3]{%
   \noindent
-  \makebox[5.5em][l]{\raisebox{-1.0em}[0pt][0pt]{#1}}%
+  \makebox[5.5em][l]{\raisebox{-1.0em}[0pt][0pt]{\whut@advlabel{#1}}}%
   \begin{minipage}[t]{\dimexpr\textwidth-5.5em\relax}
     #2\par\vspace{0.65em}#3
   \end{minipage}\whut@frowsep}
+% 导师信息第一行：姓名 / 职称 / 学位，最后一条横线与页面右边界对齐
+\newcommand{\whut@advperson}[3]{%
+  \begin{tabularx}{\linewidth}{@{}l@{\hspace{0.4em}}X@{\hspace{0.7em}}l@{\hspace{0.4em}}X@{\hspace{0.7em}}l@{\hspace{0.4em}}X@{}}
+    姓名 & \whut@cellblank{#1} & 职称 & \whut@cellblank{#2} & 学位 & \whut@cellblank{#3}
+  \end{tabularx}}
+% 导师信息第二行：单位 / 邮编，邮编横线与页面右边界对齐
+\newcommand{\whut@advunit}[2]{%
+  \begin{tabularx}{\linewidth}{@{}l@{\hspace{0.4em}}X@{\hspace{0.7em}}l@{\hspace{0.4em}}p{5em}@{}}
+    单位 & \whut@cellblank{#1} & 邮编 & \whut@cellblank{#2}
+  \end{tabularx}}
 
 \newcommand{\maketitlepage}{%
   \cleardoublepage
@@ -324,22 +350,22 @@
   \vspace{0.9cm}
   % ---- 表单主体（标签 + 下划线填空，无边框）----
   {\zihao{-4}\songti
-  \whut@frow{题\hspace{1em}目}{\whut@ctitle}%
-  % 英文题目：可换行，逐行下划线（先展开宏，使 ulem 能在词间断行）
-  \whut@frowtop{英文题目}{\expandafter\uline\expandafter{\whut@etitle}}%
+  \whut@frow{题\hfill 目}{\whut@ctitle}%
+  % 英文题目：用五号字置于整行横线上，确保横线右端与其它字段对齐
+  \whut@frow{英文题目}{{\zihao{5}\whut@etitle}}%
   \whut@frow{论文作者}{\ifwhut@anonymous\else\whut@cauthor\fi}%
   % 指导教师：左标签纵向居中，右侧两行
   \whut@advrow{指导教师}%
-    {\ifwhut@anonymous\else 姓名\,\whut@blank{6em}{\whut@cadvisor}职称\,\whut@blank{4em}{\whut@advisortitle}学位\,\whut@blank{4em}{\whut@advisordegree}\fi}%
-    {单位名称\,\whut@blank{9em}{\whut@advisordept}邮编\,\whut@blank{5em}{\whut@advisorzip}}%
+    {\whut@advperson{\ifwhut@anonymous\else\whut@cadvisor\fi}{\whut@advisortitle}{\whut@advisordegree}}%
+    {\whut@advunit{\whut@advisordept}{\whut@advisorzip}}%
   \whut@advrow{副指导教师}%
-    {姓名\,\whut@blank{6em}{\ifwhut@anonymous\else\whut@csubadvisor\fi}职称\,\whut@blank{4em}{\whut@subadvisortitle}学位\,\whut@blank{4em}{\whut@subadvisordegree}}%
-    {单位名称\,\whut@blank{9em}{\whut@subadvisordept}邮编\,\whut@blank{5em}{\whut@subadvisorzip}}%
+    {\whut@advperson{\ifwhut@anonymous\else\whut@csubadvisor\fi}{\whut@subadvisortitle}{\whut@subadvisordegree}}%
+    {\whut@advunit{\whut@subadvisordept}{\whut@subadvisorzip}}%
   \whut@frowtwo{申请学位级别}{\whut@degree}{学科专业名称}{\whut@cmajor}%
   \whut@frowtwo{论文提交日期}{\whut@submitdate}{论文答辩日期}{\whut@defenddate}%
   \whut@frowtwo{学位授予单位}{\whut@cuniversity}{学位授予日期}{}%
-  \whut@frowtwo{答辩委员会主席}{\ifwhut@anonymous\else\whut@chairman\fi}{评\hspace{0.5em}阅\hspace{0.5em}人}{\ifwhut@anonymous\else\whut@reviewer\fi}%
-  \whut@frowtop{答辩委员会委员}{\ifwhut@anonymous\else\CJKunderline{\whut@committee}\fi}%
+  \whut@frowtwo{答辩委员会主席}{\ifwhut@anonymous\else\whut@chairman\fi}{评\hfill 阅\hfill 人}{\ifwhut@anonymous\else\whut@reviewer\fi}%
+  \whut@frowwide{答辩委员会委员}{\ifwhut@anonymous\else\whut@committee\fi}%
   }
   \vfill
   \begin{center}{\zihao{-4}\songti \whut@cdate}\end{center}
